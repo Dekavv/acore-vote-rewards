@@ -1,0 +1,15 @@
+/* "ChromieCraft" look: the colours of chromiecraft.com, loaded after the default ones. The website already has the font. */
+:where(.avr-theme-chromiecraft) {
+    --avr-accent: #f0ad4e;
+    --avr-accent-hover: #ffc673;
+    --avr-on-accent: #17120a;
+    --avr-text: #f1f1f1;
+    --avr-muted: #b9b4ab;
+    --avr-background: none;
+    --avr-padding: 0;
+    --avr-surface: rgba(14, 14, 14, .9);
+    --avr-line: #4a4238;
+    --avr-title-font: "Marcellus SC", Georgia, serif;
+}
+/* The demo page stands on its own, so it needs a background */
+:where(body.avr-theme-chromiecraft) { --avr-background: #0e0e0e; }

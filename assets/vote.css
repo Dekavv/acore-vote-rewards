@@ -1,0 +1,80 @@
+/* Colours and fonts are variables. :where() gives these no weight, so any ".avr { ... }" of the website's theme wins. */
+:where(.avr) {
+    --avr-accent: #38bdf8;
+    --avr-accent-hover: #7dd3fc;
+    --avr-on-accent: #06121f;
+    --avr-text: #e6ebf5;
+    --avr-muted: #a3aec4;
+    --avr-background: #0b1120; /* Its own background, so it can be read on light websites too */
+    --avr-padding: clamp(16px, 4cqi, 32px);
+    --avr-surface: #111a2e;
+    --avr-line: #2c3b5c;
+    --avr-good: #8fd19e;
+    --avr-title-font: inherit;
+}
+.avr {
+    box-sizing: border-box;
+    padding: var(--avr-padding);
+    background: var(--avr-background);
+    color: var(--avr-text);
+    container-type: inline-size; /* The layout follows the room the theme leaves, not the screen */
+}
+.avr [hidden] { display: none; }
+.avr p { margin: 0; }
+.avr .avr-intro { max-width: 62ch; margin-bottom: 20px; }
+.avr .avr-intro strong { color: var(--avr-accent); }
+.avr .avr-title, .avr .avr-name { margin: 0; color: var(--avr-text); font-family: var(--avr-title-font); }
+.avr .avr-title { margin: 36px 0 12px; font-size: 1.5em; }
+.avr .avr-box { margin: 0 0 16px; padding: 16px 20px; border: 1px solid var(--avr-line); border-radius: 2px; background: var(--avr-surface); }
+
+.avr .avr-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px 32px; }
+.avr .avr-panel > div { margin: 0; }
+.avr .avr-panel dt { margin: 0; color: var(--avr-muted); font-size: .9em; font-weight: 400; }
+.avr .avr-panel dd { margin: 4px 0 0; font-family: var(--avr-title-font); font-size: 1.35em; font-weight: 600; }
+
+.avr .avr-bar { display: block; height: 4px; margin-top: 10px; overflow: hidden; border-radius: 2px; background: var(--avr-line); }
+.avr .avr-bar span { display: block; height: 100%; background: var(--avr-accent); }
+
+.avr .avr-warning { border-color: var(--avr-accent); }
+.avr .avr-met { margin-bottom: 16px; color: var(--avr-good); }
+.avr .avr-toast { margin-bottom: 16px; padding: 12px 20px; border: 1px solid var(--avr-good); border-radius: 2px; background: var(--avr-surface); color: var(--avr-good); font-weight: 600; }
+.avr .avr-login { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+
+.avr .avr-sites { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 24px 0 16px; padding: 0; list-style: none; }
+/* In a narrow space each toplist is a row: logo on the left, the rest on the right */
+.avr .avr-site { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; margin: 0; padding: 16px; border: 1px solid var(--avr-line); border-radius: 2px; background: var(--avr-surface); }
+.avr .avr-site > * { grid-column: 2; }
+.avr .avr-site--ready { border-color: var(--avr-accent); }
+.avr .avr-logo { grid-column: 1; grid-row: 1 / span 4; align-self: center; justify-self: center; width: 100%; max-width: 100%; height: 64px; object-fit: contain; }
+.avr .avr-site--done .avr-logo, .avr .avr-site--locked .avr-logo { opacity: .5; }
+.avr .avr-name { margin-bottom: 10px; font-size: 1.15em; line-height: 1.2; overflow-wrap: anywhere; }
+.avr .avr-site form { margin: 0; }
+.avr .avr-state { margin-top: 8px; color: var(--avr-muted); font-size: .9em; font-variant-numeric: tabular-nums; }
+.avr .avr-site--waiting .avr-state { color: var(--avr-accent); }
+
+.avr .avr-button { display: inline-block; box-sizing: border-box; min-height: 44px; margin: 0; padding: 9px 26px; border: 1px solid var(--avr-accent); border-radius: 2px; background: var(--avr-surface); color: var(--avr-accent); font-family: var(--avr-title-font); font-size: 1em; font-weight: 600; line-height: 1.5; text-align: center; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; }
+.avr .avr-site .avr-button { width: 100%; }
+.avr .avr-button:hover:not(:disabled), .avr .avr-site--ready .avr-button:not(:disabled) { background: var(--avr-accent); color: var(--avr-on-accent); }
+.avr .avr-site--ready .avr-button:hover:not(:disabled) { background: var(--avr-accent-hover); }
+.avr .avr-button:focus-visible, .avr summary:focus-visible { outline: 3px solid var(--avr-text); outline-offset: 3px; }
+.avr .avr-button:disabled { border-color: var(--avr-line); color: var(--avr-muted); cursor: not-allowed; }
+
+.avr .avr-community { color: var(--avr-muted); }
+.avr .avr-scroll { overflow-x: auto; }
+.avr .avr-history { width: 100%; margin: 0; border-collapse: collapse; background: var(--avr-surface); color: var(--avr-text); }
+.avr .avr-history th, .avr .avr-history td { padding: 10px 14px; border: 0; border-bottom: 1px solid var(--avr-line); text-align: left; }
+.avr .avr-history th { color: var(--avr-muted); font-weight: 400; }
+.avr .avr-yes { color: var(--avr-good); }
+.avr .avr-help { margin-top: 28px; }
+.avr .avr-help summary { display: inline-block; padding: 8px 0; color: var(--avr-accent); cursor: pointer; }
+.avr .avr-help summary::before { content: "+ "; }
+.avr .avr-help[open] summary::before { content: "– "; }
+.avr .avr-help ol { max-width: 62ch; margin: 8px 0 0; padding-left: 1.4em; }
+.avr .avr-help li { margin: 6px 0; }
+@container (min-width: 700px) {
+    .avr .avr-sites { grid-template-columns: repeat(var(--avr-columns, 5), minmax(0, 1fr)); }
+    .avr .avr-site { display: flex; flex-direction: column; text-align: center; }
+    .avr .avr-logo { margin-bottom: 14px; }
+    .avr .avr-site .avr-button { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .avr .avr-button { transition: none; } }

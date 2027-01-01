@@ -1,0 +1,17 @@
+.avr-admin .form-table .small-text { width: 7em; }
+.avr-admin .avr-summary { max-width: 900px; }
+.avr-toplist { max-width: 1100px; margin: 0 0 8px; border: 1px solid #c3c4c7; background: #fff; }
+.avr-toplist > summary { padding: 12px 16px; font-size: 14px; cursor: pointer; }
+.avr-toplist[open] > summary { border-bottom: 1px solid #c3c4c7; }
+.avr-toplist .form-table { margin: 0 16px; width: calc(100% - 32px); }
+.avr-pill { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 10px; background: #dcdcde; color: #2c3338; font-size: 12px; }
+.avr-pill--demo { background: #d9e8f6; color: #0a4b78; }
+.avr-pill--live { background: #d5edda; color: #0f4a1f; }
+.avr-pill--problem { background: #fcf0c3; color: #5c4400; }
+.avr-address { word-break: break-all; }
+.avr-good { color: #0f6b2b; }
+.avr-bad { color: #b32d2e; }
+.avr-steps { margin: 14px 16px 0 36px; }
+.avr-admin .avr-mode { display: inline-block; margin: 0 24px 0 0 !important; }
+.avr-advanced { margin: 0 16px 16px; }
+.avr-advanced summary { cursor: pointer; }
